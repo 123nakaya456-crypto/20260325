@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>実践アプリ</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0f172a">
+    <!-- スマホ向けアイコン設定 (iOS対応用) -->
+    <link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/902/902780.png">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="app-container glass-panel">
+        <header class="app-header">
+            <div class="header-top">
+                <h1>実践アプリ</h1>
+                <button id="btn-settings" class="btn-settings" aria-label="設定">
+                    <i class="fas fa-cog"></i>
+                </button>
+            </div>
+            <div id="date-navigator" class="date-navigator">
+                <button id="btn-prev-day"><i class="fas fa-chevron-left"></i></button>
+                <h2 id="current-date-display">2026年3月15日 (日)</h2>
+                <button id="btn-next-day"><i class="fas fa-chevron-right"></i></button>
+            </div>
+            <div id="month-navigator" class="date-navigator hidden">
+                <button id="btn-prev-month"><i class="fas fa-chevron-left"></i></button>
+                <h2 id="current-month-display">2026年3月</h2>
+                <button id="btn-next-month"><i class="fas fa-chevron-right"></i></button>
+            </div>
+        </header>
+
+        <main class="app-main">
+            <!-- 日次ビュー -->
+            <section id="daily-view" class="view-section active">
+                <div class="tasks-summary">
+                    <span>進捗状況</span>
+                    <span id="task-progress-text">0 / 0</span>
+                </div>
+                <div class="progress-bar-container">
+                    <div id="task-progress-bar" class="progress-bar"></div>
+                </div>
+
+                <ul id="task-list" class="task-list">
+                    <!-- タスクアイテムがここに追加される -->
+                </ul>
+                <div id="empty-state" class="empty-state">
+                    <i class="far fa-smile-wink"></i>
+                    <p>今日のタスクはありません。<br>右下のプラスボタンからタスクを追加しましょう！</p>
+                </div>
+            </section>
+
+            <!-- 月次ビュー -->
+            <section id="monthly-view" class="view-section hidden">
+                <div class="calendar-header">
+                    <span>日</span><span>月</span><span>火</span><span>水</span><span>木</span><span>金</span><span>土</span>
+                </div>
+                <div id="calendar-grid" class="calendar-grid">
+                    <!-- カレンダーの日付セルがここに追加される -->
+                </div>
+            </section>
+            <!-- 設定ビュー -->
+            <section id="settings-view" class="view-section hidden">
+                <div class="settings-header">
+                    <h2>設定</h2>
+                </div>
+                <div class="settings-content">
+                    <ul class="settings-list">
+                        <li>
+                            <div class="setting-item-content">
+                                <span>パープル (色1)</span>
+                                <input type="color" id="color-accent1" value="#8b5cf6" class="color-picker-input">
+                            </div>
+                        </li>
+                        <li>
+                            <div class="setting-item-content">
+                                <span>ピンク (色2)</span>
+                                <input type="color" id="color-accent2" value="#ec4899" class="color-picker-input">
+                            </div>
+                        </li>
+                        <li>
+                            <button id="btn-reset-colors" class="btn-text-only">デフォルト色に戻す</button>
+                        </li>
+                        <li>
+                            <div class="setting-item-content">
+                                <span>バージョン</span>
+                                <span style="color: var(--text-secondary);">v2.0.0</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+        </main>
+
+        <nav class="bottom-nav">
+            <button id="btn-daily-view" class="nav-btn active">
+                <i class="fas fa-list-ul"></i>
+                <span>タスク</span>
+            </button>
+            <button id="btn-monthly-view" class="nav-btn">
+                <i class="fas fa-calendar-alt"></i>
+                <span>カレンダー</span>
+            </button>
+            <button id="btn-open-add-task" class="nav-btn">
+                <i class="fas fa-plus-circle"></i>
+                <span>追加</span>
+            </button>
+        </nav>
+        
+        <!-- Task Input Modal -->
+        <div id="add-task-modal" class="modal-overlay hidden">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>新しいタスク</h3>
+                    <button id="btn-close-modal" class="btn-close-modal"><i class="fas fa-times"></i></button>
+                </div>
+                <div class="task-input-container modal-input">
+                    <input type="text" id="new-task-input" placeholder="タスクを入力..." autocomplete="off">
+                    <button id="btn-add-task"><i class="fas fa-arrow-up"></i></button>
+                </div>
+                <div class="task-color-picker">
+                    <button type="button" class="color-swatch active" data-color="default" aria-label="デフォルトカラー"></button>
+                    <button type="button" class="color-swatch" data-color="accent1" aria-label="パープル"></button>
+                    <button type="button" class="color-swatch" data-color="accent2" aria-label="ピンク"></button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="js/app.js"></script>
+    <script>
+        // Service Workerの登録（オフライン対応用）
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js')
+                    .then(registration => console.log('ServiceWorker registered!'))
+                    .catch(err => console.log('ServiceWorker registration failed: ', err));
+            });
+        }
+    </script>
+</body>
+</html>

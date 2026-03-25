@@ -1,0 +1,15 @@
+{
+  "name": "実践アプリ",
+  "short_name": "実践アプリ",
+  "start_url": "./実践アプリ.html",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/902/902780.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
